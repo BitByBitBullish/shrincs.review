@@ -49,7 +49,7 @@ evidence_receipts:
     limitations: "Compile-only; helper internals of __ashldi3 not audited; controls change only the volatile qualifier on c1/c2."
     evidence_path: "findings/FND-263356/evidence/method.txt"
 finder_confidence: 0.82
-prior_art: "Checked duplicate_check and prior records on the same pin: GRV-091966 gives the source-level opacity argument for divsteps_59 and compiles nothing; GRV-098087 audited divsteps_59 only on 9 64-bit targets and notes that wide arithmetic can branch; FND-125301 and FND-129080 are accepted medium findings for branchy libgcc multiply helpers on Cortex-M0 and RV32I. No prior record reports inline 64-bit arithmetic branches in divsteps_59 on msp430 or or1k."
+prior_art: "Checked duplicate_check and prior records on the same pin. GRV-091966 gives the source-level opacity argument for divsteps_59 and compiles nothing; GRV-098087 audited divsteps_59 only on 9 64-bit targets and notes that wide arithmetic can branch. FND-125301 and FND-129080 are accepted medium findings for branchy libgcc multiply helpers on Cortex-M0 and RV32I. The nearest family is the same GCC carry-lowering defect in other functions: FND-260453 (msp430-elf-gcc, p521_modinv32_update_de_30/update_fg_30, merged 2026-12-26), FND-226025 (GCC MSP430, p521_fe_mul_inner/p521_fe_sqr_inner), FND-163830 (Clang MSP430, modinv32 update functions) and FND-172517 (or1k-elf-gcc, p521_modinv32/update_de_30). None compiles or reports p521_modinv64_divsteps_59; this finding extends the same backend behaviour to the modinv64 divider step and is the first or1k report for that function."
 pins:
   - pin: "PIN-EXT-ext-libsecp521r1"
     path: "p521/src/modinv64_impl.h"
@@ -86,6 +86,18 @@ links:
   - type: "cites"
     target: "FND-129080"
     note: "Medium precedent on this pin for RV32I libgcc multiply branches; this finding covers msp430 and or1k and the divider step, not multiplication."
+  - type: "cites"
+    target: "FND-260453"
+    note: "Merged 2026-12-26: same msp430-elf-gcc 64-bit carry-branch lowering, but in p521_modinv32_update_de_30 and update_fg_30; this finding reports p521_modinv64_divsteps_59 and adds or1k-elf-gcc."
+  - type: "cites"
+    target: "FND-226025"
+    note: "Same GCC MSP430 carry lowering in the field multiply and square helpers; this finding covers the modinv64 divider step, not the field helpers."
+  - type: "cites"
+    target: "FND-163830"
+    note: "Clang MSP430 carry branches in the modinv32 update functions; this finding is GCC msp430 and or1k on divsteps_59."
+  - type: "cites"
+    target: "FND-172517"
+    note: "or1k-elf-gcc carry branches in p521_modinv32 and update_de_30; this finding extends the or1k report to p521_modinv64_divsteps_59."
 ---
 
 ## What the text says
